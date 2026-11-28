@@ -5,7 +5,7 @@
  */
 const props = defineProps<{
   /** Values to start from when editing; empty form when omitted. */
-  initial?: Omit<NewJob, 'country'> & { country: string | null }
+  initial?: Omit<NewJob, 'country' | 'city'> & { country: string | null, city: string | null }
   submitLabel: string
   cancelTo: string
   submitting: boolean
@@ -26,8 +26,8 @@ const tagInput = ref<{ commit: () => void } | null>(null)
 
 const description = ref(props.initial?.description ?? '')
 
-// Location: a country (required; jobs from before countries existed default to Poland) and
-// optionally one city in it, with suggestions for the chosen country.
+// Location: a country (jobs from before countries existed default to Poland) and a city in it,
+// with suggestions for the chosen country. Both are required.
 const { options: countryOptions } = useCountries()
 const country = ref(props.initial?.country ?? DEFAULT_COUNTRY)
 const citySuggestions = computed(() => CITY_SUGGESTIONS[country.value])
@@ -46,20 +46,21 @@ const hasTag = computed(() => tags.value.length > 0 || normalizeTag(tagPending.v
 
 const canSubmit = computed(() =>
   !props.submitting && title.value.trim() !== '' && description.value.trim() !== '' && hasTag.value
-  && isCountryCode(country.value)
+  && isCountryCode(country.value) && normalizeCity(city.value) !== null
 )
 
 function submit() {
   if (!canSubmit.value) return
   tagInput.value?.commit()
-  if (tags.value.length === 0) return
+  const cleanCity = normalizeCity(city.value)
+  if (tags.value.length === 0 || !cleanCity) return
   const amount = typeof budgetAmount.value === 'number' && budgetAmount.value > 0 ? Math.round(budgetAmount.value) : null
   emit('submit', {
     title: title.value.trim(),
     tags: tags.value,
     description: description.value.trim(),
     country: country.value,
-    city: normalizeCity(city.value),
+    city: cleanCity,
     budget: amount ? { amount, currency: currency.value } : null
   })
 }
@@ -126,12 +127,13 @@ const secondaryButton = 'inline-flex items-center justify-center rounded-lg bg-s
     <div>
       <label for="job-city" class="block text-sm font-medium">
         {{ $t('jobs.new.fields.city') }}
-        <span class="font-normal text-muted">({{ $t('jobs.new.fields.optional') }})</span>
       </label>
       <input
         id="job-city"
         v-model="city"
         type="text"
+        required
+        pattern=".*\S.*"
         autocomplete="off"
         aria-describedby="job-city-hint"
         :list="citySuggestions ? 'job-city-suggestions' : undefined"

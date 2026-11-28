@@ -122,7 +122,7 @@
         "country": "Kraj",
         "city": "Miasto",
         "cityPlaceholder": "Wpisz lub wybierz miasto",
-        "cityHint": "Zostaw puste, jeśli zlecenie można wykonać w dowolnym miejscu w kraju.",
+        "cityHint": "Miasto, w którym będzie wykonywane zlecenie. Wybierz je z listy lub wpisz inne.",
         "budget": "Budżet",
         "budgetAmount": "Kwota budżetu",
         "currency": "Waluta",
