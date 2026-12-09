@@ -11,22 +11,15 @@ export type JobCurrency = typeof JOB_CURRENCIES[number]
 
 /** Where the work happens: a country and one city in it (both required). */
 export const MAX_JOB_CITY_LENGTH = 80
-/** Polish cities suggested in the city field (see CITY_SUGGESTIONS); others can be typed in. */
-export const SUGGESTED_CITIES = [
-  'Warszawa', 'Kraków', 'Wrocław', 'Łódź', 'Poznań', 'Gdańsk', 'Gdynia', 'Szczecin', 'Bydgoszcz', 'Lublin',
-  'Białystok', 'Katowice', 'Rzeszów', 'Toruń', 'Kielce', 'Olsztyn', 'Opole', 'Częstochowa', 'Radom', 'Zielona Góra'
-] as const
 
 /**
  * Cleans a city name: whitespace collapsed, length capped; null when empty or not a string.
- * Unlike tags, the case is kept, and a name matching a suggested city takes its spelling
- * ("kraków" → "Kraków").
+ * Unlike tags, the case is kept.
  */
 export function normalizeCity(value: unknown): string | null {
   if (typeof value !== 'string') return null
   const typed = value.replace(/\s+/g, ' ').trim().slice(0, MAX_JOB_CITY_LENGTH).trim()
-  if (!typed) return null
-  return SUGGESTED_CITIES.find(c => c.toLocaleLowerCase() === typed.toLocaleLowerCase()) ?? typed
+  return typed || null
 }
 
 /** Lowercased city, for matching cities regardless of case. */

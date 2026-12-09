@@ -197,7 +197,16 @@ const card = 'rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-line sm:p-8'
             </div>
           </div>
 
-          <h1 class="mt-4 text-2xl font-bold tracking-tight break-words sm:text-3xl">{{ job.title }}</h1>
+          <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
+            <h1 class="min-w-0 text-2xl font-bold tracking-tight break-words sm:text-3xl">{{ job.title }}</h1>
+            <NuxtLink v-if="isOwner" :to="localePath(`/jobs/${job.id}/edit`)" :class="[secondaryButton, 'shrink-0']">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+                <path d="m13.5 6.5 4 4" />
+              </svg>
+              {{ $t('jobs.edit.title') }}
+            </NuxtLink>
+          </div>
 
           <dl class="mt-5 grid gap-4 border-y border-line py-5 text-sm sm:grid-cols-3">
             <div>
@@ -220,19 +229,10 @@ const card = 'rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-line sm:p-8'
 
         <!-- Owner: applications -->
         <section v-if="isOwner" class="mt-6" :class="card" aria-labelledby="applications-title">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="applications-title" class="text-lg font-semibold">
-              {{ $t('jobs.details.applications.title') }}
-              <span v-if="applicationsState === 'ready'" class="font-normal text-muted">({{ applications.length }})</span>
-            </h2>
-            <NuxtLink :to="localePath(`/jobs/${job.id}/edit`)" :class="secondaryButton">
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" />
-                <path d="m13.5 6.5 4 4" />
-              </svg>
-              {{ $t('jobs.edit.title') }}
-            </NuxtLink>
-          </div>
+          <h2 id="applications-title" class="text-lg font-semibold">
+            {{ $t('jobs.details.applications.title') }}
+            <span v-if="applicationsState === 'ready'" class="font-normal text-muted">({{ applications.length }})</span>
+          </h2>
 
           <p v-if="applicationsState === 'ready' && applications.length > 0" class="mt-1 text-sm text-muted">
             {{ $t('jobs.details.applications.summary', statusCounts) }}
