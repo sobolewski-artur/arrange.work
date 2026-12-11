@@ -1,5 +1,3 @@
-import { SUGGESTED_CITIES } from './jobs'
-
 /**
  * Countries a job can be in, as ISO 3166-1 alpha-2 codes (names come from the browser's
  * Intl.DisplayNames in the current language; see app/composables/useCountries.ts). Uninhabited
@@ -21,9 +19,4 @@ export const DEFAULT_COUNTRY = 'PL'
 
 export function isCountryCode(value: unknown): value is string {
   return typeof value === 'string' && COUNTRY_CODES.includes(value)
-}
-
-/** City suggestions per country for the job form; countries not listed get none. */
-export const CITY_SUGGESTIONS: Record<string, readonly string[]> = {
-  PL: SUGGESTED_CITIES
 }

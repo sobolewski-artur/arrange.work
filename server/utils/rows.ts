@@ -24,7 +24,6 @@ export function applicationFromRow(r: Row): Application {
   return {
     applicant: r.applicant,
     name: r.name,
-    email: r.email,
     message: r.message,
     status: r.status,
     createdAt: r.created_at,

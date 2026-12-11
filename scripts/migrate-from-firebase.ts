@@ -137,7 +137,7 @@ async function readJobs() {
 }
 
 interface ApplicationRow {
-  jobId: string, applicant: string, name: string, email: string, message: string
+  jobId: string, applicant: string, name: string, message: string
   status: string, createdAt: Date, decidedAt: Date | null
 }
 
@@ -160,7 +160,6 @@ async function readApplications(jobIds: Set<string>) {
       jobId,
       applicant: doc.id,
       name: String(data.name ?? '').slice(0, MAX_APPLICANT_NAME_LENGTH),
-      email: String(data.email ?? ''),
       message,
       status,
       createdAt,
@@ -197,11 +196,11 @@ async function writeRows(jobs: JobRow[], applications: ApplicationRow[], users: 
     }
     for (const a of applications) {
       await client.query(
-        `insert into applications (job_id, applicant, name, email, message, status, created_at, decided_at)
-         values ($1, $2, $3, $4, $5, $6, $7, $8)
-         on conflict (job_id, applicant) do update set name = excluded.name, email = excluded.email, message = excluded.message,
+        `insert into applications (job_id, applicant, name, message, status, created_at, decided_at)
+         values ($1, $2, $3, $4, $5, $6, $7)
+         on conflict (job_id, applicant) do update set name = excluded.name, message = excluded.message,
            status = excluded.status, created_at = excluded.created_at, decided_at = excluded.decided_at`,
-        [a.jobId, a.applicant, a.name, a.email, a.message, a.status, a.createdAt, a.decidedAt]
+        [a.jobId, a.applicant, a.name, a.message, a.status, a.createdAt, a.decidedAt]
       )
     }
     for (const u of users) {

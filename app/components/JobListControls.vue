@@ -11,10 +11,9 @@ const filter = defineModel<string[]>('filter', { required: true })
 const place = defineModel<JobPlaceFilter>('place', { default: () => ({ ...NO_PLACE_FILTER }) })
 
 const { options: countryOptions } = useCountries()
-const citySuggestions = computed(() => place.value.country ? CITY_SUGGESTIONS[place.value.country] : undefined)
 
 // A new country clears the city, which belonged to the old one. The city is applied when the
-// field changes (Enter, leaving it, or picking a suggestion), not on every keystroke.
+// field changes (Enter or leaving it), not on every keystroke.
 function setCountry(event: Event) {
   const value = (event.target as HTMLSelectElement).value
   place.value = { country: value || null, city: null }
@@ -24,14 +23,6 @@ function setCity(event: Event) {
   const city = normalizeCity(input.value)
   input.value = city ?? ''
   if (city !== place.value.city) place.value = { ...place.value, city }
-}
-// Picking a suggestion applies it straight away (Chrome reports it as a replacement; Firefox
-// fires a plain Event), as in TagInput.
-function onCityInput(event: Event) {
-  const text = (event.target as HTMLInputElement).value
-  const picked = (event as InputEvent).inputType === 'insertReplacementText'
-    || (!(event instanceof InputEvent) && !!citySuggestions.value?.includes(text))
-  if (picked) setCity(event)
 }
 
 const gridClass = computed(() => props.showLocations
@@ -83,18 +74,13 @@ const clearButton = 'inline-flex min-h-10 shrink-0 items-center rounded-lg bg-su
             type="text"
             autocomplete="off"
             enterkeyhint="search"
-            :list="citySuggestions ? 'job-city-filter-suggestions' : undefined"
             :disabled="!place.country"
             :placeholder="$t(place.country ? 'jobs.list.locationFilter.cityPlaceholder' : 'jobs.list.locationFilter.cityNeedsCountry')"
             :maxlength="MAX_JOB_CITY_LENGTH"
             :class="[fieldClass, 'px-3 placeholder:text-subtle disabled:cursor-not-allowed disabled:opacity-60']"
             @change="setCity"
-            @input="onCityInput"
             @keydown.enter.prevent="setCity"
           >
-          <datalist v-if="citySuggestions" id="job-city-filter-suggestions">
-            <option v-for="city in citySuggestions" :key="city" :value="city" />
-          </datalist>
         </div>
         <button v-if="place.country" type="button" :class="clearButton" @click="place = { ...NO_PLACE_FILTER }">
           {{ $t('jobs.list.filter.clear') }}

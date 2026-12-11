@@ -9,24 +9,17 @@ export const JOB_CURRENCIES = ['PLN', 'EUR', 'USD'] as const
 
 export type JobCurrency = typeof JOB_CURRENCIES[number]
 
-/** Where the work happens: a country (required) and one city in it (optional). */
+/** Where the work happens: a country and one city in it (both required). */
 export const MAX_JOB_CITY_LENGTH = 80
-/** Polish cities suggested in the city field (see CITY_SUGGESTIONS); others can be typed in. */
-export const SUGGESTED_CITIES = [
-  'Warszawa', 'Kraków', 'Wrocław', 'Łódź', 'Poznań', 'Gdańsk', 'Gdynia', 'Szczecin', 'Bydgoszcz', 'Lublin',
-  'Białystok', 'Katowice', 'Rzeszów', 'Toruń', 'Kielce', 'Olsztyn', 'Opole', 'Częstochowa', 'Radom', 'Zielona Góra'
-] as const
 
 /**
  * Cleans a city name: whitespace collapsed, length capped; null when empty or not a string.
- * Unlike tags, the case is kept, and a name matching a suggested city takes its spelling
- * ("kraków" → "Kraków").
+ * Unlike tags, the case is kept.
  */
 export function normalizeCity(value: unknown): string | null {
   if (typeof value !== 'string') return null
   const typed = value.replace(/\s+/g, ' ').trim().slice(0, MAX_JOB_CITY_LENGTH).trim()
-  if (!typed) return null
-  return SUGGESTED_CITIES.find(c => c.toLocaleLowerCase() === typed.toLocaleLowerCase()) ?? typed
+  return typed || null
 }
 
 /** Lowercased city, for matching cities regardless of case. */
@@ -41,19 +34,21 @@ export interface NewJob {
   description: string
   /** ISO 3166-1 alpha-2 code of the country where the work happens (see countries.ts). */
   country: string
-  /** A city in that country (see normalizeCity), or null for "anywhere in the country". */
-  city: string | null
+  /** A city in that country (see normalizeCity). */
+  city: string
   /** Whole amount in `currency`, or null when the client didn't give a budget. */
   budget: { amount: number, currency: JobCurrency } | null
 }
 
-export interface Job extends Omit<NewJob, 'country'> {
+export interface Job extends Omit<NewJob, 'country' | 'city'> {
   id: string
   /** Neon Auth user id of the user who posted the job. */
   owner: string
   status: 'open'
   /** Null for jobs posted before countries existed. */
   country: string | null
+  /** Null for jobs posted before the city was required. */
+  city: string | null
   createdAt: Date | null
 }
 
@@ -71,6 +66,8 @@ export function parseNewJob(value: unknown): NewJob | null {
   const tags = normalizeTags(v.tags, MAX_JOB_TAGS)
   if (!tags.length) return null
   if (!isCountryCode(v.country)) return null
+  const city = normalizeCity(v.city)
+  if (!city) return null
 
   let budget: NewJob['budget'] = null
   if (v.budget !== null && v.budget !== undefined) {
@@ -81,7 +78,7 @@ export function parseNewJob(value: unknown): NewJob | null {
     budget = { amount, currency: b.currency as JobCurrency }
   }
 
-  return { title, tags, description, country: v.country, city: normalizeCity(v.city), budget }
+  return { title, tags, description, country: v.country, city, budget }
 }
 
 // --- Lists ---

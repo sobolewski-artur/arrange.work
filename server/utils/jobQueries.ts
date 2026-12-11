@@ -75,7 +75,7 @@ export function jobColumns(job: NewJob) {
     tags: job.tags,
     country: job.country,
     city: job.city,
-    cityKey: job.city === null ? null : cityKey(job.city),
+    cityKey: cityKey(job.city),
     budgetAmount: job.budget?.amount ?? null,
     budgetCurrency: job.budget?.currency ?? null
   }
