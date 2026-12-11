@@ -255,7 +255,6 @@ const card = 'rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-line sm:p-8'
                   </span>
                 </div>
               </div>
-              <a :href="`mailto:${application.email}`" class="text-sm break-all text-muted underline-offset-4 hover:text-fg hover:underline">{{ application.email }}</a>
               <p class="mt-2 text-sm break-words whitespace-pre-line">{{ application.message }}</p>
 
               <div class="mt-3 flex flex-wrap items-center gap-2">

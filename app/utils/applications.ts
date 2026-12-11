@@ -6,11 +6,11 @@ function applicationsPath(jobId: string) {
   return `/api/jobs/${encodeURIComponent(jobId)}/applications`
 }
 
-/** Applies to a job as `user`, sharing their display name (or email) and email with the owner. */
+/** Applies to a job as `user`, sharing their display name (not their email) with the owner. */
 export async function applyToJob(user: AppUser, job: Pick<Job, 'id'>, message: string) {
   await api(`${applicationsPath(job.id)}/me`, {
     method: 'PUT',
-    body: { name: user.displayName || user.email || '', message }
+    body: { name: user.displayName ?? '', message }
   })
 }
 

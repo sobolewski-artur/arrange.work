@@ -224,11 +224,11 @@
         },
         "text": {
           "pending": "Czekasz na decyzję klienta.",
-          "accepted": "Klient zaakceptował Twoje zgłoszenie i skontaktuje się z Tobą e-mailem.",
+          "accepted": "Klient zaakceptował Twoje zgłoszenie.",
           "rejected": "Klient odrzucił Twoje zgłoszenie."
         },
         "on": "Wysłano {date}.",
-        "shared": "Klient widzi Twoją nazwę, e-mail i wiadomość."
+        "shared": "Klient widzi Twoją nazwę i wiadomość."
       },
       "status": {
         "pending": "Oczekuje",
@@ -244,7 +244,7 @@
         "button": "Zgłoś się do zlecenia",
         "message": "Wiadomość do klienta",
         "placeholder": "Przedstaw się, opisz swoje doświadczenie i to, jak podejdziesz do zlecenia.",
-        "note": "Twoja nazwa i e-mail zostaną udostępnione klientowi.",
+        "note": "Twoja nazwa zostanie udostępniona klientowi.",
         "send": "Wyślij zgłoszenie"
       },
       "errors": {

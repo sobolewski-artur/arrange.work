@@ -224,11 +224,11 @@
         },
         "text": {
           "pending": "Waiting for the client's decision.",
-          "accepted": "The client accepted your application and will contact you by email.",
+          "accepted": "The client accepted your application.",
           "rejected": "The client declined your application."
         },
         "on": "Sent {date}.",
-        "shared": "The client can see your name, email and message."
+        "shared": "The client can see your name and message."
       },
       "status": {
         "pending": "Pending",
@@ -244,7 +244,7 @@
         "button": "Apply for this job",
         "message": "Message to the client",
         "placeholder": "Introduce yourself, mention relevant experience and how you'd approach the job.",
-        "note": "Your name and email will be shared with the client.",
+        "note": "Your name will be shared with the client.",
         "send": "Send application"
       },
       "errors": {

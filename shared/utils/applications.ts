@@ -11,7 +11,7 @@ export const MAX_APPLICATION_PAGE_SIZE = 50
 
 /**
  * A specialist's application to a job; each user can apply once per job. The applicant's name
- * and email are shared with the job's owner; only the applicant and the owner can read it.
+ * is shared with the job's owner (their email is not); only the applicant and the owner can read it.
  */
 export const APPLICATION_STATUSES = ['pending', 'accepted', 'rejected'] as const
 export type ApplicationStatus = typeof APPLICATION_STATUSES[number]
@@ -23,7 +23,6 @@ export function isApplicationStatus(value: unknown): value is ApplicationStatus 
 export interface Application {
   applicant: string
   name: string
-  email: string
   message: string
   /** Set by the job's owner; new applications are 'pending'. */
   status: ApplicationStatus
